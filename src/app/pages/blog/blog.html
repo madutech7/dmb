@@ -1,0 +1,68 @@
+<!-- Hero -->
+<section class="relative h-[50vh] bg-dmb-dark-900 flex items-center justify-center">
+  <div class="absolute inset-0 opacity-20">
+    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23F5B841\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+  </div>
+  <div class="container mx-auto px-4 lg:px-8 text-center relative z-10">
+    <div class="w-20 h-1 bg-dmb-gold-500 mb-8 mx-auto"></div>
+    <h1 class="text-6xl lg:text-8xl font-black text-white leading-[0.9]">
+      BLOG &
+      <br>
+      <span class="text-dmb-gold-500">ACTUALITÉS</span>
+    </h1>
+  </div>
+</section>
+
+<!-- Blog Grid -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article *ngFor="let post of blogPosts" class="group">
+        <div class="aspect-[16/10] bg-gray-200 mb-6 overflow-hidden">
+          <div class="w-full h-full bg-dmb-dark-900 transform group-hover:scale-105 transition-transform duration-500"></div>
+        </div>
+        <div class="flex gap-3 mb-4 text-xs">
+          <span class="px-3 py-1 bg-dmb-gold-500 text-dmb-dark-900 font-black tracking-wider">{{ post.category.toUpperCase() }}</span>
+          <span class="text-gray-500 font-bold">{{ post.date }}</span>
+        </div>
+        <h3 class="text-2xl font-black text-dmb-dark-900 mb-3 leading-tight group-hover:text-dmb-gold-600 transition-colors">
+          {{ post.title }}
+        </h3>
+        <p class="text-gray-600 mb-4 leading-relaxed">{{ post.excerpt }}</p>
+        <a href="#" class="inline-flex items-center text-dmb-gold-600 font-black text-sm tracking-wider hover:gap-2 transition-all">
+          LIRE L'ARTICLE
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-20 bg-dmb-dark-900">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-4xl lg:text-5xl font-black text-white mb-6">
+        RESTEZ INFORMÉ
+      </h2>
+      <p class="text-xl text-gray-400 mb-8">
+        Conseils, actualités, nouveaux produits
+      </p>
+      <form (ngSubmit)="subscribeNewsletter()" #newsletterForm="ngForm" class="flex flex-col sm:flex-row gap-4">
+        <input 
+          type="email"
+          [(ngModel)]="newsletterEmail"
+          name="email"
+          required
+          placeholder="votre@email.com"
+          class="flex-1 px-6 py-4 bg-white border-2 border-white focus:border-dmb-gold-500 outline-none font-medium"
+        >
+        <button type="submit" class="px-10 py-4 bg-dmb-gold-500 text-dmb-dark-900 font-black tracking-wider hover:bg-dmb-gold-600 transition-all whitespace-nowrap">
+          S'ABONNER
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
